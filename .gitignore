@@ -1,0 +1,98 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets — never track
+credentials.json
+proton-recovery-phrase.pdf
+*.env
+.env
+secrets*
+*.key
+*.pem
+*.pfx
+
+# Runtime artifacts / generated state
+*.png
+*.jpg
+*.jpeg
+*.log
+game_state.json
+poker_config.json
+poker_session_transcript.txt
+*.json.bak
+EOF
+cd ~/Code/poker-arena && cat > README.md <<'EOF'
+# 🃏 Poker Arena — Poker Bot Engine + Genetic Optimizer + Web Server
+
+A full poker bot arena: game logic, hand evaluation, board texture analysis, side-pot resolution, strategy suites, genetic optimizer, LLM-driven poker engine, and an HTTP web server with an embedded GUI. Includes an OpenCV-based poker parser for live table state extraction.
+
+**DISCLAIMER: This is a research/experimental poker bot framework. It is not financial advice, not gambling advice, and not responsible for any losses. Do not use for anything illegal. I am not responsible for anything.**
+
+---
+
+## What's inside
+
+| File | Role |
+|------|------|
+| `poker_arena.py` | Main arena: runs bots, tournaments, strategy evaluation. |
+| `poker_logic.py` | Game logic: 7-card eval, board texture, blockers, hand buckets, side pots, payouts. |
+| `poker_parser.py` | OpenCV state extractor: resolution-invariant, 400ms cadence, screen capture via `mss`. |
+| `poker_bot_api.py` | Bot API layer. |
+| `web_server.py` | Interactive web arena with embedded GUI (`--play` server). |
+| `llm_poker_engine.py` | LLM-driven poker engine. |
+| `live_run_poker_bot.py` | Live bot runner. |
+| `live_run_poker_bot_llm.py` | LLM live runner. |
+| `optimizer.py` | Genetic optimizer for bot genomes. |
+| `strategies.py` + `strategies/` | Strategy suites (free-token exploit, online advanced action, strategy suite 1). |
+| `strategy_helpers.py` | Strategy helpers. |
+| `constants.py` | Game constants, enums, sizing. |
+| `llm_poker_engine.py` | LLM engine. |
+
+---
+
+## Why it's unique
+
+- **Full Texas Hold'em engine in pure Python** — hand eval, side pots, all-in scenarios, blind posting, deal logic.
+- **Board texture analysis** — classifies flops as dry/wet, paired, monotone, etc.
+- **Blocker analysis** — counts how many of the nuts are blocked by your hand.
+- **Hand bucketing** — super nuts, strong value, marginal made, combo draws, strong draws, weak draws, air with blockers, trash.
+- **Genetic optimizer** — evolves bot genomes via `optimizer.py`, outputs champion genomes (included).
+- **LLM poker engine** — drives decisions through an LLM for hybrid play.
+- **OpenCV table parser** — screen-captures a live poker client and extracts game state every 400ms.
+- **Web server with embedded GUI** — play against bots in the browser.
+- **Champion genomes included** — 5 pre-evolved champions (G1–G5).
+
+---
+
+## Quick start
+
+```bash
+pip install numpy opencv-python mss pyautogui
+
+# Run the arena
+python3 poker_arena.py
+
+# Web server (play vs bots in browser)
+python3 web_server.py
+
+# Optimizer (evolve new genomes)
+python3 optimizer.py
+
+# Live bot runner
+python3 live_run_poker_bot.py
+```
+
+---
+
+## Keywords
+
+poker, poker bot, Texas Hold'em, Omaha, hand evaluation, side pots, board texture, blockers, hand bucketing, strategy, genetic optimizer, LLM poker, OpenCV, screen capture, mss, pyautogui, web server, HTTP server, embedded GUI, poker engine, poker parser, poker logic, poker arena, game theory, GTO, exploit, bluffing, value betting, poker AI, machine learning poker, Python, numpy, cv2, poker simulator, tournament, poker bot API, poker strategy, multi-street, sizing, pot odds, equity, ranges, polarized, merged, blocker, nut advantage, range advantage
+EOF
+echo "README written"; wc -c README.md
